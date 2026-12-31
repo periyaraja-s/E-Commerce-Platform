@@ -156,3 +156,9 @@ export function getMemoryUserById(id) {
   return null;
 }
 
+export function getMemoryCustomers() {
+  return memoryUsers
+    .filter((u) => u.role === 'customer')
+    .map(({ password: _, ...rest }) => rest);
+}
+

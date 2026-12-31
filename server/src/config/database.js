@@ -1,5 +1,7 @@
 import mongoose from 'mongoose';
 
+mongoose.set('bufferCommands', false);
+
 export async function connectDatabase(uri) {
   if (!uri) {
     throw new Error('MONGODB_URI is not configured');

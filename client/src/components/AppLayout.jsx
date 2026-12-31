@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useCart } from '../context/CartContext.jsx';
+import GlobalAIAssistant from './GlobalAIAssistant.jsx';
 
 export default function AppLayout() {
   const { user, logout } = useAuth();
@@ -91,6 +92,20 @@ export default function AppLayout() {
         </svg>
       ),
     },
+    ...(isAdmin
+      ? [
+          {
+            to: '/ai-settings',
+            label: 'AI Assistant',
+            end: false,
+            icon: (
+              <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z" />
+              </svg>
+            ),
+          },
+        ]
+      : []),
   ];
 
   const userInitial = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
@@ -249,6 +264,9 @@ export default function AppLayout() {
           <Outlet />
         </main>
       </div>
+
+      {/* Globally Accessible Context-Aware AI Assistant */}
+      <GlobalAIAssistant />
     </div>
   );
 }

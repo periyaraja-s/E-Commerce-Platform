@@ -19,6 +19,7 @@ import OrderDetails from './pages/OrderDetails.jsx';
 import About from './pages/About.jsx';
 import Terms from './pages/Terms.jsx';
 import Returns from './pages/Returns.jsx';
+import AISettings from './pages/AISettings.jsx';
 
 function AppRoutes() {
   return (
@@ -49,6 +50,7 @@ function AppRoutes() {
           <Route path="/orders" element={<Orders />} />
           <Route path="/orders/:id" element={<OrderDetails />} />
           <Route path="/order-confirmation/:id" element={<OrderDetails />} />
+          <Route path="/ai-settings" element={<AISettings />} />
         </Route>
       </Route>
 
